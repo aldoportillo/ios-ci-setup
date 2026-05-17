@@ -1,3 +1,5 @@
+mkdir -p "$WORK_DIR"
+
 while [[ -z "$APPLE_EMAIL" ]]; do
     read -p "Apple Developer account email: " APPLE_EMAIL
 done
