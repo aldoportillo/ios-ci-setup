@@ -106,8 +106,32 @@ else
     print_success "distribution.p12 created"
 fi
 
-print_header "TODO: Replace with steps for creating provisioning profile"
+print_header "Step 5 — Create App Store Provisioning Profile"
 
+PROFILE_FILENAME="${PROFILE_NAME// /_}.mobileprovision"
+
+print_action "1. Go to https://developer.apple.com/account/resources/profiles/list
+2. Click + to add a new profile
+3. Under Distribution, select App Store Connect → Continue
+4. Select your App ID: $BUNDLE_ID → Continue
+5. Select the Apple Distribution certificate you just created → Continue
+6. Name it exactly: $PROFILE_NAME → Generate → Download
+7. Move the downloaded file into: $WORK_DIR/
+8. The file should be named: $PROFILE_FILENAME"
+
+PROFILE_PATH="$WORK_DIR/$PROFILE_FILENAME"
+
+if [ -f "$PROFILE_PATH" ]; then
+    print_success "$PROFILE_FILENAME found — skipping download"
+else
+    echo -e "${RED}Error: $PROFILE_FILENAME not found in $WORK_DIR${NC}"
+    echo ""
+    echo "Files currently in $WORK_DIR:"
+    ls "$WORK_DIR"
+    echo ""
+    echo "Rename your .mobileprovision file to: $PROFILE_FILENAME and re-run the script."
+    exit 1
+fi
 
 print_header "Step 6 — Encoding for GitHub Secrets"
 
