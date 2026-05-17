@@ -74,7 +74,23 @@ else
     print_success "CSR saved to: $WORK_DIR/distribution.csr"
 fi
 
-print_header "TODO: Replace with steps for getting cer"
+print_header "Step 3 — Create Certificate on Apple Developer Portal"
+
+print_action "1. Go to https://developer.apple.com/account/resources/certificates/list
+2. Click + to add a new certificate
+3. Under Software, select Apple Distribution → Continue
+4. Upload the CSR file at: $WORK_DIR/distribution.csr
+5. Click Continue → Generate → Download the .cer file
+6. Move the downloaded .cer file into: $WORK_DIR/
+7. Rename it to distribution.cer if it has a different name"
+
+CER_PATH="$WORK_DIR/distribution.cer"
+if [ ! -f "$CER_PATH" ]; then
+    echo -e "${RED}Error: distribution.cer not found in $WORK_DIR${NC}"
+    echo "Make sure the file is named distribution.cer and is in the right directory."
+    exit 1
+fi
+print_success "distribution.cer found"
 
 print_header "Step 4 — Converting Certificate to .p12"
 
