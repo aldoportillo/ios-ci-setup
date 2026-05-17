@@ -1,3 +1,4 @@
+#!/bin/bash
 
 set -e
 
@@ -40,7 +41,19 @@ print_action() {
 
 print_header "iOS Distribution Certificate & Provisioning Profile"
 
+echo "This script will guide you through:"
+echo "  1. Generating a distribution certificate"
+echo "  2. Creating an App Store provisioning profile"
+echo "  3. Encoding both for use as GitHub Actions secrets"
+echo ""
+echo -e "${YELLOW}All files will be saved to: $WORK_DIR${NC}"
+echo -e "${RED}Keep this directory safe — it contains your private key.${NC}"
+echo ""
+read -p "Press Enter to begin..."
+
 mkdir -p "$WORK_DIR"
+
+print_header "Step 1 — Your Details"
 
 while [[ -z "$APPLE_EMAIL" ]]; do
     read -p "Apple Developer account email: " APPLE_EMAIL
@@ -160,3 +173,15 @@ EOF
 
 chmod 600 "$SECRETS_FILE"
 print_success "Secrets written to: $SECRETS_FILE"
+
+echo -e "Your secrets file is at:"
+echo -e "${BOLD}$SECRETS_FILE${NC}"
+echo ""
+echo "Add the following secrets to GitHub:"
+echo -e "${CYAN}  APPLE_CERTIFICATE_BASE64${NC}"
+echo -e "${CYAN}  APPLE_CERTIFICATE_PASSWORD${NC}"
+echo -e "${CYAN}  APPLE_PROVISIONING_PROFILE_BASE64${NC}"
+echo -e "${CYAN}  APPLE_ID${NC}"
+echo ""
+echo -e "${RED}Keep $WORK_DIR safe — it contains your private key.${NC}"
+echo ""
