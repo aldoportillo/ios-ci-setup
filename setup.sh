@@ -58,3 +58,23 @@ PROFILE_BASE64=$(base64 -i "$PROFILE_PATH")
 
 print_success "Certificate encoded"
 print_success "Provisioning profile encoded"
+
+print_header "Step 7 — Writing GitHub Secrets"
+
+cat > "$SECRETS_FILE" << EOF
+# GitHub Actions Secrets
+# Generated on $(date)
+# Add each of these to your repo at:
+# Settings → Secrets and variables → Actions → New repository secret
+
+APPLE_CERTIFICATE_BASE64=$CERT_BASE64
+
+APPLE_CERTIFICATE_PASSWORD=$P12_PASSWORD
+
+APPLE_PROVISIONING_PROFILE_BASE64=$PROFILE_BASE64
+
+APPLE_ID=$APPLE_EMAIL
+EOF
+
+chmod 600 "$SECRETS_FILE"
+print_success "Secrets written to: $SECRETS_FILE"
