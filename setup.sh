@@ -31,3 +31,19 @@ else
     print_success "Private key saved to: $WORK_DIR/distribution.key"
     print_success "CSR saved to: $WORK_DIR/distribution.csr"
 fi
+
+print_header "TODO: Replace with steps for getting cer"
+
+print_header "Step 4 — Converting Certificate to .p12"
+
+if [ -f "$WORK_DIR/distribution.p12" ]; then
+    print_success "Existing distribution.p12 found — skipping conversion"
+else
+    openssl x509 -in "$CER_PATH" -inform DER -out "$WORK_DIR/distribution.pem" -outform PEM 2>/dev/null
+    openssl pkcs12 -export \
+        -inkey "$WORK_DIR/distribution.key" \
+        -in "$WORK_DIR/distribution.pem" \
+        -out "$WORK_DIR/distribution.p12" \
+        -passout pass:"$P12_PASSWORD" 2>/dev/null
+    print_success "distribution.p12 created"
+fi
