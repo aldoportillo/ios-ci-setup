@@ -47,3 +47,14 @@ else
         -passout pass:"$P12_PASSWORD" 2>/dev/null
     print_success "distribution.p12 created"
 fi
+
+print_header "TODO: Replace with steps for creating provisioning profile"
+
+
+print_header "Step 6 — Encoding for GitHub Secrets"
+
+CERT_BASE64=$(base64 -i "$WORK_DIR/distribution.p12")
+PROFILE_BASE64=$(base64 -i "$PROFILE_PATH")
+
+print_success "Certificate encoded"
+print_success "Provisioning profile encoded"
